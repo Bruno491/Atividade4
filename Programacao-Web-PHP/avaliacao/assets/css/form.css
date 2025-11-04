@@ -1,0 +1,234 @@
+/* assets/css/form.css */
+/* Estilos para os formulários dentro do .crud-container */
+
+.crud-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* Espaçamento entre os grupos de formulário */
+}
+
+/* Grupo de formulário (label + input) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Linha do formulário (para Quantidade e Valor) */
+.form-row {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar em telas menores */
+    gap: 1.5rem; /* Espaço entre os campos na mesma linha */
+    width: 100%;
+}
+
+/* Em telas pequenas, campos da linha ficam com 100% */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+}
+
+.form-row .form-group {
+    flex: 1; /* Faz os campos dividirem o espaço */
+    min-width: 150px; /* Largura mínima antes de quebrar */
+}
+
+/* --- Estilização dos Labels --- */
+.crud-form label {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #ccc; /* Cor clara, mas não branca total */
+    margin-bottom: 8px;
+}
+
+/* --- Estilização de Inputs e Select --- */
+.crud-form input[type="text"],
+.crud-form input[type="number"],
+.crud-form select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    color: #f0f0f0; /* Texto digitado */
+    background-color: #2c2c3e; /* Fundo do input (igual ao cabeçalho da tabela) */
+    border: 1px solid #4a4a70; /* Borda sutil */
+    border-radius: 5px;
+    box-sizing: border-box; /* Garante que o padding não estoure a largura */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Foco nos inputs */
+.crud-form input[type="text"]:focus,
+.crud-form input[type="number"]:focus,
+.crud-form select:focus {
+    outline: none;
+    border-color: #6a5af9; /* Cor de destaque roxa (do layout.css) */
+    box-shadow: 0 0 5px rgba(106, 90, 249, 0.5);
+}
+
+.crud-form input::placeholder {
+    color: #7a7a8c;
+}
+
+/* --- Contêiner dos botões de ação (Salvar/Voltar) --- */
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end; /* Alinha botões à direita */
+    gap: 1rem;
+    border-top: 1px solid #3a3a55; /* Linha divisória (igual da tabela) */
+    padding-top: 1.5rem;
+}
+
+/* Botão genérico (para ser usado por submit e cancel) */
+.form-actions button,
+.form-actions a {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+
+    /* --- CORREÇÕES PARA ALTURA IGUAL --- */
+    
+    /* 1. Garante que ambos calculem a caixa da mesma forma */
+    box-sizing: border-box;
+    
+    /* 2. Garante alinhamento de texto e altura de linha */
+    line-height: 1.5; 
+    text-align: center;
+    
+    /* 3. Força o <button> a usar a mesma fonte que o <a> */
+    font-family: inherit; 
+    
+    /* 4. Reseta margens padrão (o <button> costuma ter) */
+    margin: 0; 
+    
+    /* 5. Ajuda a alinhar os dois na mesma linha de base */
+    vertical-align: middle; 
+}
+
+/* Botão de Submit (Salvar/Atualizar) */
+.btn-submit {
+    color: #ffffff;
+    background-color: #28a745; /* Verde (igual ao "Criar" do index) */
+}
+.btn-submit:hover {
+    background-color: #218838;
+}
+
+/* Botão de Cancelar (Voltar) */
+.btn-cancel {
+    color: #f0f0f0;
+    background-color: #5a5a6e; /* Cinza escuro */
+}
+.btn-cancel:hover {
+    background-color: #4a4a5a;
+}
+
+.crud-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espaçamento entre os itens */
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: #2c2c3e; /* Mesmo fundo do header da tabela */
+    border: 1px solid #3a3a55;
+    border-radius: 5px;
+    padding: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar em telas pequenas */
+    font-size: 1.1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #3a3a55;
+    gap: 10px; /* Espaço entre label e valor em telas pequenas */
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.detail-item .label {
+    font-weight: bold;
+    color: #ccc;
+    width: 150px; /* Largura fixa para alinhamento */
+    flex-shrink: 0; /* Impede que o label encolha */
+}
+
+.detail-item .value {
+    color: #f0f0f0;
+}
+
+/* Título da seção "Itens da Venda" */
+.form-section-title {
+    font-size: 1.4rem;
+    color: #f0f0f0;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4a4a70; /* Linha roxa sutil */
+}
+
+/* Lista de itens */
+.venda-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Espaço entre os cards de produto */
+}
+
+/* Card individual de cada produto */
+.venda-item {
+    background-color: #2c2c3e; /* Fundo escuro (header da tabela) */
+    border: 1px solid #3a3a55;
+    border-radius: 5px;
+    padding: 1rem 1.5rem;
+}
+
+/* Parte do Checkbox (label principal) */
+.venda-item-toggle label {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #f0f0f0;
+    display: flex; /* Alinha checkbox e texto */
+    align-items: center;
+    cursor: pointer;
+    flex-wrap: wrap; /* Permite quebrar em telas menores */
+}
+
+.venda-item-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    flex-shrink: 0; /* Impede que o checkbox encolha */
+    vertical-align: middle;
+}
+
+.venda-item-toggle .produto-categoria {
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-left: 8px;
+}
+
+/* Linha dos inputs (Qtd, Valor) dentro do card */
+.venda-item .form-row {
+    margin-top: 1rem;
+    border-top: 1px solid #3a3a55;
+    padding-top: 1rem;
+}
+
+/* Labels de Qtd e Valor (menores que os labels principais) */
+.venda-item .form-group label {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin-bottom: 5px;
+}

@@ -1,0 +1,96 @@
+/* assets/css/login.css */
+
+/* --- Configuração Geral da Página --- */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #1e1e3f 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #f0f0f0;
+}
+
+/* --- O Contêiner do Login --- */
+.login-container {
+    background-color: #1f1f1f;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 400px;
+    box-sizing: border-box;
+}
+
+/* --- Título "FAÇA SEU LOGIN." --- */
+.login-container h2 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+/* Ponto final azulado no título */
+.login-container h2 span {
+    color: #6a5af9;
+}
+
+/* --- Labels (Email, Senha) --- */
+/* É altamente recomendado adicionar esta classe ao seu HTML */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Campos de Input (Email e Senha) --- */
+/* Estilizando os inputs diretamente dentro do form */
+.login-container form input[type="email"],
+.login-container form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #2c2c3e;
+    border: 2px solid #4a4a70;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Adiciona espaço entre os inputs, já que não há .form-group */
+.login-container form input[type="email"] {
+    margin-bottom: 1.5rem;
+}
+
+/* Cor do texto de placeholder */
+.login-container form input::placeholder {
+    color: #777;
+}
+
+/* --- Botão "Entrar" --- */
+/* Estilizando o button diretamente dentro do form */
+.login-container form button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(to right, #6a5af9, #4a4aff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: capitalize;
+    margin-top: 1rem; /* Espaço acima do botão */
+    transition: filter 0.2s ease;
+}
+
+.login-container form button:hover {
+    filter: brightness(1.15);
+}
